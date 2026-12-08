@@ -8,9 +8,10 @@
     --navy-deep: #121D2E;
     --ivory: #FAF7F1;
     --cream: #F1EBDF;
-    --gold: #A8875A;
+    --gold: #7A5D36;
+    --gold-light: #CDAE7D;
     --ink: #2B2B2B;
-    --muted: #6E6A63;
+    --muted: #4A4640;
     --line: #DDD4C4;
 
     --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
@@ -21,9 +22,6 @@
 * { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; }
-
-/* Stop the sticky header from covering section titles when a nav link is clicked */
-section[id] { scroll-margin-top: 90px; }
 
 body {
     margin: 0;
@@ -144,7 +142,8 @@ p { margin: 0 0 1.25rem; }
     transition: border-color 0.3s ease, color 0.3s ease;
 }
 
-.main-nav a:hover {
+.main-nav a:hover,
+.main-nav a.active {
     color: var(--gold);
     border-bottom-color: var(--gold);
 }
@@ -303,7 +302,13 @@ p { margin: 0 0 1.25rem; }
     margin-bottom: 4rem;
 }
 
-.section-heading h2::after {
+.page-title {
+    font-size: clamp(2.25rem, 5vw, 3.25rem);
+    letter-spacing: 0.01em;
+}
+
+.section-heading h2::after,
+.section-heading .page-title::after {
     content: "";
     display: block;
     width: 50px;
@@ -375,7 +380,7 @@ p { margin: 0 0 1.25rem; }
     gap: 1rem;
 }
 
-.tile-label { color: var(--gold); }
+.tile-label { color: var(--gold-light); }
 
 .tile-mark {
     font-family: var(--serif);
@@ -600,7 +605,7 @@ p { margin: 0 0 1.25rem; }
     border: 1px solid var(--line);
 }
 
-.story-sources h3 {
+.story-sources h2 {
     font-size: 0.72rem;
     font-family: var(--sans);
     letter-spacing: 0.22em;
@@ -634,7 +639,19 @@ p { margin: 0 0 1.25rem; }
     text-align: center;
 }
 
+.section-dark h1,
 .section-dark h2 { color: var(--ivory); }
+
+.section-dark .eyebrow,
+.section-dark .contact-links a:not(.btn) { color: var(--gold-light); }
+
+.contact-page {
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
 
 .contact-lead {
     font-family: var(--serif);
@@ -672,7 +689,7 @@ p { margin: 0 0 1.25rem; }
 /* ---------- Footer ---------- */
 .site-footer {
     background-color: var(--navy-deep);
-    color: rgba(250, 247, 241, 0.7);
+    color: rgba(250, 247, 241, 0.88);
     text-align: center;
     padding: 2.5rem 2rem;
     font-size: 0.75rem;
@@ -683,8 +700,8 @@ p { margin: 0 0 1.25rem; }
 .monogram-small {
     width: 36px;
     height: 36px;
-    border-color: var(--gold);
-    color: var(--gold);
+    border-color: var(--gold-light);
+    color: var(--gold-light);
     margin-bottom: 1rem;
 }
 
@@ -694,7 +711,6 @@ p { margin: 0 0 1.25rem; }
 @media (max-width: 900px) {
     .site-header { position: static; }
 
-    section[id] { scroll-margin-top: 0; }
 
     .header-inner {
         flex-direction: column;
@@ -753,3 +769,21 @@ p { margin: 0 0 1.25rem; }
     max-height: 620px;
     object-fit: cover;
 }
+
+/* Link inside a caption (e.g. Watch on YouTube) */
+figcaption a {
+    color: var(--gold);
+    text-underline-offset: 3px;
+}
+
+/* Space between the video's gold frame and its caption */
+.story-video figcaption {
+    margin-top: 1.5rem;
+    text-align: center;
+    color: var(--muted);
+}
+
+/* ---------- One page at a time ---------- */
+/* Only hides pages when the script is running, so the site still works if JavaScript is off */
+.js .page { display: none; }
+.js .page.is-active { display: block; }
